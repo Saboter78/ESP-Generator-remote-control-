@@ -6,7 +6,7 @@ esphome:
   project:
     name: "ats.generator"
     version: 1.0.0
-  build_path: /config/esphome/build
+  build_path: /config/esphome/build/generator-ats
   on_boot:
     - priority: 800
       then:
@@ -488,7 +488,9 @@ light:
     id: board_led
     name: "ATS LED"
     internal: true
-    pin: GPIO8
+    pin:
+      number: GPIO8
+      ignore_strapping_warning: true
     num_leds: 1
     chipset: ws2812
     rgb_order: GRB
